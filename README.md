@@ -1099,3 +1099,7 @@ gh repo create hamanpaul/<new-project> --template hamanpaul/new-project-template
 ### License
 
 授權依 repository owner 的偏好；repo 根目錄若有 `LICENSE` 檔案請以其為準。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
