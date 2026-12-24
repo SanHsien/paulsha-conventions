@@ -741,7 +741,7 @@ def test_worktree_that_git_cannot_read_is_not_a_pass(repo, capsys, _no_provider)
 # 範本與 marker 清單一致
 
 def test_agent_template_contains_no_baseline_marker():
-    text = (ROOT / "CLAUDE.md").read_text(encoding="utf-8").lower()
+    text = (ROOT / "AGENTS.md").read_text(encoding="utf-8").lower()
     assert [m for m in load_baseline()["markers"] if m in text] == []
 
 

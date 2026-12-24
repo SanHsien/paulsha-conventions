@@ -94,3 +94,4 @@
 
 **驗證**：完整測試以 Linux CI 為準。Windows 上舊版本來就有 81 項因缺 ctags、不能建符號連結、需要 POSIX shell 而失敗；
 新版多出的失敗都在這幾類。
+- `policy_check/runtime_bundle/manager.py` 的 block scalar 標頭正則被 CodeQL 判為 `py/redos`，改成 `_block_scalar_indent()` 逐 token 判斷；40 萬筆隨機輸入與原正則比對，只有開頭是單獨冒號的無效 YAML 結果不同。

@@ -1866,14 +1866,27 @@ def _read_declaration(path: Path) -> list[tuple[int, str]]:
             scalar_indent = None
         line = re.split(r"(?:^|\s)#", line, maxsplit=1)[0]
         lines.append((number, line))
-        header = re.fullmatch(
-            r"(\s*(?:-\s+)*)(\S.*:\s+)?(?:[!&]\S+\s+)*[|>][0-9+-]*\s*", line
-        )
-        if header is not None and header.group(2):
-            scalar_indent = len(header.group(1))
-        elif header is not None and "-" in header.group(1):
-            scalar_indent = header.group(1).rindex("-")
+        scalar_indent = _block_scalar_indent(line)
     return lines
+
+
+def _block_scalar_indent(line: str) -> int | None:
+    """Indent that a block scalar opened by this line must exceed, or None if it opens none.
+
+    Reads tokens from the end instead of one regex over the line: the regex could
+    backtrack without bound on a crafted declaration (CodeQL py/redos).
+    """
+    prefix = re.match(r"\s*(?:-\s+)*", line).group(0)
+    tokens = line[len(prefix):].split()
+    if not tokens or not re.fullmatch(r"[|>][0-9+-]*", tokens.pop()):
+        return None
+    while tokens:
+        if tokens[-1].endswith(":") and tokens != [":"]:
+            return len(prefix)
+        if len(tokens[-1]) < 2 or tokens[-1][0] not in "!&":
+            return None
+        tokens.pop()
+    return prefix.rindex("-") if "-" in prefix else None
 
 
 def _block(lines: list[tuple[int, str]], key: str) -> list[tuple[int, str]]:
