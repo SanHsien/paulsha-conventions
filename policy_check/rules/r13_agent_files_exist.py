@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from policy_check.rules.base import RuleContext, RuleResult, Status
+from policy_check.rules.base import RuleContext, RuleResult, Status, not_adopted
 from policy_check.rules.registry import register
 
 AGENT_FILES = [
@@ -44,6 +44,9 @@ class R13AgentFilesExist:
                 message=f"R-13 exempted by label: {self.exempt_label}",
                 exempt_label=self.exempt_label,
             )
+
+        if not ctx.adopted:
+            return not_adopted(self.rule_id)
 
         _, required = agent_files_settings(ctx.config)
         missing = [name for name in required if not (ctx.repo_root / name).is_file()]

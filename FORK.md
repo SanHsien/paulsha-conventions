@@ -8,7 +8,7 @@
 | --- | --- |
 | 上游 | `hamanpaul/paulsha-conventions`，公開 repo，預設分支 `main` |
 | 上游授權 | 未宣告（`gh api repos/hamanpaul/paulsha-conventions/license` 回 404，根目錄沒有 `LICENSE` 檔）；細節見 [NOTICE.md](NOTICE.md) |
-| 目前同步點 | commit `572cd48abaea38e176eeed2464abf85e5925c6f9`（`tools/upstream_baseline.json` 的 `reviewed_through`，審查日 2026-11-02），版本 `1.0.19`，與上游目前 `main` 同版 |
+| 目前同步點 | commit `3975cf946f3a866f78ba9b035ad8e6fe54f77e44`（`tools/upstream_baseline.json` 的 `reviewed_through`，審查日 2026-12-25），版本 `1.0.20`，與上游目前 `main` 同版 |
 | 歷史 | 與上游沒有共同祖先（`docs/DECISIONS.md` 2026-10-24 條），同步時把差異當補丁套用 |
 
 ## 與上游的差異
@@ -50,7 +50,7 @@
 
 ## 如何追蹤上游
 
-- `tools/upstream_baseline.json`：`track: commit`，`reviewed_through` 為上游 commit `572cd48`，`reviewed_pr_through` 94、`reviewed_issue_through` 95，審查日 2026-11-02。
+- `tools/upstream_baseline.json`：`track: commit`，`reviewed_through` 為上游 commit `3975cf9`，`reviewed_pr_through` 100、`reviewed_issue_through` 98，審查日 2026-12-25。
 - `.github/workflows/upstream-check.yml`：每週一 03:00 UTC 以及手動觸發，執行 `tools/check_upstream_updates.py`，列出水位之後尚未審查的 commit、PR 與 issue。
 - 採用與略過的逐項判斷寫在 `docs/DECISIONS.md`，驗證後才推進水位。
 - 因為沒有共同祖先，同步靠 `git apply --3way` 套用上游補丁；上游若修改 tar、journal 或 `VERIFIED` 驗證邊界，要手動合併並保留 `extract_all_data_filtered` 呼叫（`docs/DECISIONS.md` 2026-10-24 條）。

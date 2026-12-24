@@ -80,3 +80,17 @@
 
 ### 重訪條件
 當上游將 `requires-python` 調高至 `>=3.11.4` 或更高等級，或核心規則不再支援 Python 3.11.0–3.11.3 時，同步推進 `pyproject.toml` 宣告。
+
+## 2026-12-25：同步上游 v1.0.20（`572cd48..3975cf9`，23 筆；PR #97、#99、#100，issue #96、#98）
+
+**決定**：全部採用。`reviewed_through` 推進到 `3975cf946f3a866f78ba9b035ad8e6fe54f77e44`。
+
+- 主要內容：缺資訊時不再回報通過（#84）、R-19 辨識帶路徑的測試指令（#83）、R-21 掃描 PR 每個 commit 與作者身分（#96）、
+  轉公開前的唯讀稽核工具、preflight 可外部指定引擎版本（#95）。
+- 衝突三處：`CLAUDE.md` 本 fork 已併入 `AGENTS.md`，改動套到 `AGENTS.md`；R-13、R-14 保留 `agent_files.canonical`／`required` 設定，
+  並接上游的「尚未導入 conventions 就標未評估」判斷。
+- `tests/test_git_reads.py` 在 Windows 連收集都會失敗（NTFS 沒有非 UTF-8 檔名），改成該平台只測合法檔名。
+- issue #98（既有邊界問題的後續）在上游仍開著，等它修。
+
+**驗證**：完整測試以 Linux CI 為準。Windows 上舊版本來就有 81 項因缺 ctags、不能建符號連結、需要 POSIX shell 而失敗；
+新版多出的失敗都在這幾類。
