@@ -1901,3 +1901,19 @@ def test_canonical_distribution_identity_fails_closed_on_missing_key() -> None:
         verification.canonical_distribution_identity(None)
     with pytest.raises(verification.BundleError, match="distribution identity"):
         verification.canonical_distribution_identity({})
+
+
+@pytest.mark.parametrize("line, indent", [
+    ("run: |", 0), ("  - run: |-", 4), ("  - |", 2), ("key: !tag &a >2", 0),
+    ("key: value", None), ("a | b", None), ("", None), ("|", None),
+])
+def test_block_scalar_indent(line, indent):
+    from policy_check.runtime_bundle.manager import _block_scalar_indent
+
+    assert _block_scalar_indent(line) == indent
+
+
+def test_block_scalar_indent_is_linear_on_a_crafted_line():
+    from policy_check.runtime_bundle.manager import _block_scalar_indent
+
+    assert _block_scalar_indent("!a " * 50_000 + "x") is None
