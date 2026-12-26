@@ -30,6 +30,11 @@ def test_release_ledger_tag_rows_must_point_to_authoritative_commit() -> None:
     assert rows, "RELEASES.md 沒有可解析到任何 tag 行"
     assert {version for version, _, _ in rows}.isdisjoint({"1.0.0", "1.0.1"})
 
+    # Fork: only the newest release keeps its tag here; the older rows stay as the upstream record.
+    present = set(_git(["tag", "--list"]).split())
+    assert rows[0][1] in present, f"最新版 {rows[0][1]} 沒有 tag"
+    rows = [row for row in rows if row[1] in present]
+
     for policy_version, tag, expected_sha in rows:
         commit_sha = _git(["rev-parse", f"{tag}^{{commit}}"])
         assert commit_sha == expected_sha, f"{tag} SHA 不一致：ledger={expected_sha} 實際={commit_sha}"

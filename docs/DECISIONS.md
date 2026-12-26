@@ -101,3 +101,7 @@
 維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。本 repo 例外，`self-test.yml` 留在 Linux：policy 檢查與 doc-drift action 是由其他 repo 的 Linux runner 執行，換到 Windows 反而測不到實際執行環境。
 
 **重審條件**：要在 Linux 或 macOS 上實際使用時。
+
+## 2026-12-26：發版台帳測試只核對還存在的 tag
+
+依維護者「只留最新 release 與 tag」的原則，舊 tag 已從本 fork 刪除，`test_releases_ledger.py` 因此解析不到舊列而紅燈。現在只核對還存在的 tag，並要求最新版的 tag 必須存在、指向台帳寫的提交、`VERSION` 一致。`RELEASES.md` 的舊列照上游保留，當作紀錄。
