@@ -95,3 +95,9 @@
 **驗證**：完整測試以 Linux CI 為準。Windows 上舊版本來就有 81 項因缺 ctags、不能建符號連結、需要 POSIX shell 而失敗；
 新版多出的失敗都在這幾類。
 - `policy_check/runtime_bundle/manager.py` 的 block scalar 標頭正則被 CodeQL 判為 `py/redos`，改成 `_block_scalar_indent()` 逐 token 判斷；40 萬筆隨機輸入與原正則比對，只有開頭是單獨冒號的無效 YAML 結果不同。
+
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。本 repo 例外，`self-test.yml` 留在 Linux：policy 檢查與 doc-drift action 是由其他 repo 的 Linux runner 執行，換到 Windows 反而測不到實際執行環境。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。

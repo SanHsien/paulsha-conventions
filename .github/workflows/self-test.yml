@@ -1,4 +1,5 @@
 name: self-test
+# fleet-waiver: platform -- the policy check and the doc-drift action run on the Linux runners of the repositories that call them
 
 on:
   push:
