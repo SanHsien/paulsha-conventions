@@ -3,6 +3,10 @@ name: CodeQL
 on:
   push:
     branches: ["main"]
+    # Record-only pushes are skipped; pull requests stay unfiltered for the required checks.
+    paths-ignore:
+      - "**/*.md"
+      - tools/upstream_baseline.json
   pull_request:
     branches: ["main"]
   schedule:
